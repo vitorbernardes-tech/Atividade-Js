@@ -1,3 +1,85 @@
+// Exercício 1
+
+class Funcionario {
+  #salario;
+
+  constructor(nome, cargo, salario) {
+    this.nome = nome;
+    this.cargo = cargo;
+    this.#salario = salario;
+  }
+
+  verSalario() {
+    return this.#salario;
+  }
+
+  aumentarSalario(valor) {
+    if (valor > 0) {
+      this.#salario += valor;
+    }
+  }
+
+  apresentar() {
+    return `Nome: ${this.nome} | Cargo: ${this.cargo} | Salário: R$ ${this.#salario.toFixed(2)}`;
+  }
+
+  calcularBonus() {
+    // Regra base do funcionário comum: 10% do salário
+    return this.#salario * 0.1;
+  }
+}
+
+class Desenvolvedor extends Funcionario {
+  constructor(nome, cargo, salario, linguagem) {
+    super(nome, cargo, salario);
+    this.linguagem = linguagem;
+  }
+
+  apresentar() {
+    return `${super.apresentar()} | Linguagem principal: ${this.linguagem}`;
+  }
+
+  calcularBonus() {
+    // Regra diferente do funcionário comum: 20% do salário atual
+    return this.verSalario() * 0.2;
+  }
+}
+
+class Designer extends Funcionario {
+  constructor(nome, cargo, salario, ferramenta) {
+    super(nome, cargo, salario);
+    this.ferramenta = ferramenta;
+  }
+
+  apresentar() {
+    return `${super.apresentar()} | Ferramenta principal: ${this.ferramenta}`;
+  }
+
+  calcularBonus() {
+    // Regra diferente do funcionário comum: 15% do salário atual
+    return this.verSalario() * 0.15;
+  }
+}
+
+const dev1 = new Desenvolvedor("Lucas", "Desenvolvedor Front-end", 3200, "JavaScript / React");
+const designer1 = new Designer("Camila", "UI/UX Designer", 2800, "Figma");
+
+// Exemplo opcional de aumento salarial antes de exibir os dados:
+// dev1.aumentarSalario(400);
+// designer1.aumentarSalario(300);
+
+console.log("=== DESENVOLVEDOR ===");
+console.log(dev1.apresentar());
+console.log(`Salário atual: R$ ${dev1.verSalario().toFixed(2)}`);
+console.log(`Bônus calculado: R$ ${dev1.calcularBonus().toFixed(2)}`);
+
+console.log("\n=== DESIGNER ===");
+console.log(designer1.apresentar());
+console.log(`Salário atual: R$ ${designer1.verSalario().toFixed(2)}`);
+console.log(`Bônus calculado: R$ ${designer1.calcularBonus().toFixed(2)}`);
+
+// Exercício 2
+
 class Veiculo {
   #diaria
 
@@ -92,7 +174,7 @@ class Locadora {
   }
 
   console.log(`Total geral (${qtdDias} dias): R$ ${this.calcularTotal(qtdDias).toFixed(2)}`);
-}
+  }
 }
 
 const locadora = new Locadora();
